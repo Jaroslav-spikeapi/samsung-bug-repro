@@ -100,9 +100,3 @@ This matches the observation that:
   consistent with the failure depending on which sub-buckets actually contain
   any data on the device (the inverted DST bucket only trips the check when
   the platform has to materialize it).
-
-## Workaround we've adopted in our SDK
-
-Until the platform handles DST gaps for `MINUTELY` aggregations of
-`ActivitySummaryType.*`, we detect ranges that cross a `ZoneId.rules`
-transition and downgrade the group to `HOURLY/1` for those ranges only.
